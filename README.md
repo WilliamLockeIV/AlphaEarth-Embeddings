@@ -40,7 +40,7 @@ How are embeddings distributed over the 64-dimensional sphere? Figure 3 shows th
 
 ![Embedding Structures](images/Embedding_Structures.png)
 
-**Figure 3: Different embedding structures on a 3-dimensional sphere** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/Images/Embedding_Structures.html)
+**Figure 3: Different embedding structures on a 3-dimensional sphere** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/images/Embedding_Structures.html)
 
 In fact, the maps in Figs 1 and 2 give our first piece of evidence that the AlphaEarth embeddings are not uniformly distributed. The fact that multiple plots light up as having similar embeddings to the selected plot means that those embeddings are all close to each other (we will expand on what makes embeddings "similar" or "close" below). This makes sense from an earth data perspective -- for embeddings to be useful, you would expect similar plots to have similar embeddings, and dissimilar plots to have dissimilar embeddings (e.g. embeddings in the Sahara desert are similar to embeddings in the Arabian desert, and both are different from embeddings in the Amazon rainforest). By contrast, if embeddings were spread uniformly over a 64-dimensional sphere, then most embeddings would have very little similarity to any other embeddings, regardless of how similar or different their corresponding plots were.
 
@@ -60,13 +60,13 @@ To identify clusters of embeddings, I used a Mean Shift algorithm, which iterati
 
 ![All Mean Shift Clusters](images/MeanShift_AllClusters.png)
 
-**Figure 5: Clusters identified by Mean Shift** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/Images/MeanShift_AllClusters.html)
+**Figure 5: Clusters identified by Mean Shift** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/images/MeanShift_AllClusters.html)
 
 Looking at Figure 5, we can immediately see a strong geographical clustering of embeddings; five of the six clusters roughly correlate to lines of latitude across the globe. The sixth cluster mostly identifies coastlines and other bodies of water. Figure 6 gives a more detailed look at individual clusters, including the cosine similarity between a cluster centroid and all other embeddings on the map. From this we can see that each cluster has a region of highest activation, which then tapers off as it goes into more dissimilar parts of the globe. We can also see that the regions of highest activation are mostly distinct, while there may be some overlap between lower-activated regions of each cluster. We'll explore these core and crossover regions in more detail below.
 
 ![Individual Mean Shift Clusters](images/MeanShift_IndividualClusters.png)
 
-**Figure 6: Individual Clusters with Cosine Similarity** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/Images/MeanShift_IndividualClusters.html)
+**Figure 6: Individual Clusters with Cosine Similarity** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/images/MeanShift_IndividualClusters.html)
 
 ## Low-Dimensional Manifolds
 
