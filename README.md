@@ -2,7 +2,7 @@
 
 # AlphaEarth Embeddings
 
-<img src="images/AlphaEarth_Embeddings_Demo.gif" width="75%"></img>
+<img src="images/AlphaEarth_Embeddings_Demo.gif"></img>
 
 **Figure 1: Conceptual visualization of AlphaEarth embeddings**
 
