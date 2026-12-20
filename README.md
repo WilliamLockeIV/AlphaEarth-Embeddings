@@ -14,13 +14,11 @@ An issue with the AlphaEarth embeddings is that, while they are intended to be m
 
 One avenue for getting a better understanding of what these embeddings "mean" and how they organize earth data is through geometry. As noted above, all of these embeddings sit on a 64-dimensional sphere. And while we can't directly visualize this high-dimensional shape, we can ask certain intuitive questions about it, such as: 
 
-1) How are the embeddings distributed over this sphere? Are they spread out uniformly, or do they form some other type of structure, e.g. clusters, lower-dimensional submanifolds, etc?
+1) How are the embeddings distributed over this sphere? Are they spread out uniformly, or do they form some other type of structure, e.g. clusters, lower-dimensional manifolds, etc?
 
-2) How much of the sphere do the embeddings cover? For every point on the sphere is there a corresponding embedding (or at least one nearby), or are there "blank spots" where a point on the sphere doesn't resemble any plot on Earth? 
+2) As you travel between points on the sphere, do the embeddings between them represent a gradual transition from one landscape to another? Are there other types of "paths" connecting certain embeddings?
 
-3) If you travel in a "straight line" on the sphere (a geodesic) between any two points, do the embeddings between them represent a gradual transition from one landscape to another? Are there other types of "paths" connecting certain embeddings?
-
-4) Are there interpretable "directions" on the sphere?
+3) Are there interpretable "directions" on the sphere, i.e. predictable changes as we move in one of the 63 available dimensions (63 rather than 64, since we cannot leap off the sphere's surface or tunnel through its core)?
 
 These are the types of questions this project seeks to answer, with the goal of gaining more insight into these high-dimensional embeddings and how they represent earth data.
 
@@ -62,15 +60,15 @@ To identify clusters of embeddings, I used a Mean Shift algorithm, which iterati
 
 **Figure 5: Clusters identified by Mean Shift** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/images/MeanShift_AllClusters.html)
 
-Looking at Figure 5, we can immediately see a strong geographical clustering of embeddings; five of the six clusters roughly correlate to lines of latitude across the globe. The sixth cluster mostly identifies coastlines and other bodies of water. Figure 6 gives a more detailed look at individual clusters, including the cosine similarity between a cluster centroid and all other embeddings on the map. From this we can see that each cluster has a region of highest activation, which then tapers off as it goes into more dissimilar parts of the globe. We can also see that the regions of highest activation are mostly distinct, while there may be some overlap between lower-activated regions of each cluster. We'll explore these core and crossover regions in more detail below.
+Looking at Figure 5, we can immediately see a strong geographical clustering of embeddings; five of the six clusters roughly correlate to lines of latitude across the globe. The sixth cluster mostly identifies coastlines and other bodies of water. Figure 6 gives a more detailed look at individual clusters, including the cosine similarity between a cluster centroid and all other embeddings on the map. From this we can see that each cluster has a region of highest activation, which then tapers off as it goes into more dissimilar parts of the globe. We can also see that the regions of highest activation are mostly distinct, while there may be some overlap between lower-activated regions of each cluster. We'll consider these core and crossover regions further below.
 
 ![Individual Mean Shift Clusters](images/MeanShift_IndividualClusters.png)
 
-**Figure 6: Individual Clusters with Cosine Similarity** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/images/MeanShift_IndividualClusters.html)
+**Figure 6: Individual Clusters with cosine similarity** [Click here for interactive figure](https://williamlockeiv.github.io/AlphaEarth-Embeddings/images/MeanShift_IndividualClusters.html)
 
 ## Low-Dimensional Manifolds
 
-In addition to clustering, it's also possible that embeddings sit on a lower-dimensional manifold or manifolds, not utilizing the full 64-dimensional space. We already know the data sits on one manifold, i.e. a 63-dimensional sphere in 64D space, but it's also possible that some or all embeddings sit on lower-dimensional manifolds on this 63-dimensional sphere, like the 2D circle sitting on the 3D sphere in Figure 3 (technically speaking, this is a 1D sphere, the circle, sitting on a 2D sphere).
+In addition to clustering, it's also possible that embeddings sit on a lower-dimensional manifold or manifolds, not utilizing the full 64-dimensional space. We already know the data sits on one manifold, i.e. a 63-dimensional sphere in 64D space, but it's also possible that some or all embeddings sit on lower-dimensional manifolds on this 63-dimensional sphere, like the 2D circle sitting on the 3D sphere in Figure 3 (technically a 1D sphere sitting on a 2D sphere).
 
 To explore this, I used two intrinsic dimension estimators, Local PCA [5] and Two Nearest Neighbors (Two-NN) [6]. Both algorithms estimate how many dimensions data actually occupies in higher-dimensional space. Local PCA does this by taking small neighborhoods of data and carrying out Principal Component Analysis; the idea is that, within a small enough neighborhood, the data is nearly linear (even if the larger manifold curves), and so PCA can give you the number of dimensions along which the data varies within that neighborhood. Two-NN takes the small neighborhood principle to its limit, looking at only the two nearest neighbors of a given data point and measuring the distances to each. The ratio of these distances varies as a function of the data's dimensionality, so by plotting them across multiple data points you can recover the likely dimension of the data.
 
@@ -87,7 +85,13 @@ Applying these techniques to the six clusters identified in the previous section
 
 **Table 1: Cluster intrinsic dimension**
 
+You'll notice that PCA consistently predicts more dimensions than Two-NN. A recent survey [7] identified that Two-NN tends to underestimate when the intrinsic dimension is high, while PCA may overestimate when the ambient dimension (the dimension of the surrounding space) is high and the manifold is nonlinear. Part of the reason I chose these two algorithms is that, while both are considered good estimators by themselves, the biases they each exhibit could give us feasible lower and upper bounds on the actual number of dimensions in our data.
 
+## Limitations in this analysis
+
+# Interpolation between Embeddings
+
+# Interpretability
 
 # References
 
@@ -102,3 +106,5 @@ Applying these techniques to the six clusters identified in the previous section
 [5] Fukunaga, K. and Olsen, D.R. An Algorithm for Finding Intrinsic Dimensionality of Data. IEEE Transactions on Computers, 1971. [Link](https://ieeexplore.ieee.org/document/1671801)
 
 [6] Facco, E., d'Errico, M., Rodriguez, A., and Laio, A. Estimating the intrinsic dimension of datasets by a minimal neighborhood information. Scientific Reports, 2017. [Link](https://www.nature.com/articles/s41598-017-11873-y)
+
+[7] Bi, Z. and Lafaye de Micheaux, P. A Survey and Comparative Evaluation of Intrinsic Dimension Estimators under the Manifold Hypothesis. arXiv preprint, arXiv:2509.15517v2, 2026. [Link](https://arxiv.org/abs/2509.15517v2)
