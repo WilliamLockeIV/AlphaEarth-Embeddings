@@ -85,7 +85,7 @@ Applying these techniques to the six clusters identified in the previous section
 
 **Table 1: Cluster intrinsic dimension**
 
-You'll notice that PCA consistently predicts more dimensions than Two-NN. A recent survey [7] identified that Two-NN tends to underestimate when the intrinsic dimension is high, while PCA may overestimate when the ambient dimension (the dimension of the surrounding space) is high and the manifold is nonlinear. Part of the reason I chose these two algorithms is that, while both are considered good estimators by themselves, the biases they each exhibit could give us feasible lower and upper bounds on the actual number of dimensions in our data.
+You'll notice that PCA consistently predicts more dimensions than Two-NN. A recent survey [7] identified that Two-NN tends to underestimate when the intrinsic dimension is high, while PCA may overestimate when the ambient dimension (the dimension of the surrounding space) is high and the manifold is nonlinear. Part of the reason I chose these two algorithms is that, while both are considered good estimators by themselves, the biases they each exhibit could give us feasible lower and upper bounds on the actual number of dimensions in our data. Noticeably, even the upper bounds provided by Local PCA are significantly smaller than the ambient dimension of 64. This will have implications for the interpretability of AlphaEarth embeddings below.
 
 ## Limitations in this analysis
 
