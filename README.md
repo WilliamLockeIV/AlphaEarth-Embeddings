@@ -85,9 +85,11 @@ Applying these techniques to the six clusters identified in the previous section
 
 **Table 1: Cluster intrinsic dimension**
 
-You'll notice that PCA consistently predicts more dimensions than Two-NN. A recent survey [7] identified that Two-NN tends to underestimate when the intrinsic dimension is high, while PCA may overestimate when the ambient dimension (the dimension of the surrounding space) is high and the manifold is nonlinear. Part of the reason I chose these two algorithms is that, while both are considered good estimators by themselves, the biases they each exhibit could give us feasible lower and upper bounds on the actual number of dimensions in our data. Noticeably, even the upper bounds provided by Local PCA are significantly smaller than the ambient dimension of 64. This will have implications for the interpretability of AlphaEarth embeddings below.
+You'll notice that PCA consistently predicts more dimensions than Two-NN. A recent survey [7] identified that Two-NN tends to underestimate when the intrinsic dimension is high, while PCA may overestimate when the ambient dimension (the dimension of the surrounding space) is high and the manifold is nonlinear. Part of the reason I chose these two algorithms is that, while both are considered good estimators by themselves, the biases they each exhibit could give us feasible lower and upper bounds on the actual number of dimensions in our data. 
 
-## Limitations in this analysis
+Notably, even the upper bounds provided by Local PCA are significantly smaller than the ambient dimension of 64, suggesting that these clusters do in fact sit on lower-dimensional manifolds. However, confusingly, when we apply PCA to the entire AlphaEarth dataset, not just those six clusters individually, we only get an estimate of 34 dimensions! We discuss some possible reasons to be skeptical of these dimension estimates in the "Limitations" section below, but also their feasibility and implications in [Interpretability](#interpretability). 
+
+## Limitations of this analysis
 
 # Interpolation between Embeddings
 
